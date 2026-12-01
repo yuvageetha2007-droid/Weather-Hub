@@ -1,0 +1,31 @@
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.details__item {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.details__item:hover {
+  transform: translateY(-5px) scale(1.03);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.details__icon {
+  font-size: 1.8rem;
+}
+
+.details__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.details__label {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}

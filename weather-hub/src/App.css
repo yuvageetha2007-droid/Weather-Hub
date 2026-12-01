@@ -1,0 +1,124 @@
+.app {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition: background 0.6s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Soft glowing purple orb that drifts slowly in the background */
+.app::before {
+  content: "";
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.55), transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-80px, 120px);
+  }
+}
+
+/* ---------- Weather backgrounds ----------
+   Layer 1: colour tint (sky blue / purple)
+   Layer 2: photo from Unsplash (swap the URL for your own image any time)
+   Layer 3: gradient fallback if the photo can't load */
+.theme-clear {
+  background-image: linear-gradient(160deg, rgba(79, 172, 254, 0.5), rgba(167, 139, 250, 0.4)),
+    url("https://images.unsplash.com/photo-1601297183305-6df142704ea2?auto=format&fit=crop&w=1800&q=70"),
+    linear-gradient(160deg, #4facfe, #a78bfa);
+}
+.theme-clouds {
+  background-image: linear-gradient(160deg, rgba(120, 160, 210, 0.55), rgba(167, 139, 250, 0.4)),
+    url("https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1800&q=70"),
+    linear-gradient(160deg, #7ea6d6, #b8a9e8);
+}
+.theme-rain {
+  background-image: linear-gradient(160deg, rgba(60, 100, 160, 0.6), rgba(120, 100, 200, 0.5)),
+    url("https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1800&q=70"),
+    linear-gradient(160deg, #4a78b5, #8f7fd6);
+}
+.theme-storm {
+  background-image: linear-gradient(160deg, rgba(50, 60, 120, 0.65), rgba(110, 80, 190, 0.55)),
+    url("https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?auto=format&fit=crop&w=1800&q=70"),
+    linear-gradient(160deg, #3b4a8c, #7a5fc4);
+}
+.theme-snow {
+  background-image: linear-gradient(160deg, rgba(168, 216, 255, 0.5), rgba(216, 204, 255, 0.5)),
+    url("https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=1800&q=70"),
+    linear-gradient(160deg, #a8d8ff, #d8ccff);
+}
+.theme-mist {
+  background-image: linear-gradient(160deg, rgba(150, 175, 205, 0.55), rgba(190, 175, 230, 0.45)),
+    linear-gradient(160deg, #9db4d0, #c4b8ea);
+}
+
+.app__container {
+  position: relative;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.dashboard__top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error {
+  padding: 1rem 1.25rem;
+  background: rgba(255, 110, 130, 0.35);
+  border-color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard__top {
+    grid-template-columns: 1fr;
+  }
+}
